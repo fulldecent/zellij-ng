@@ -118,7 +118,7 @@ The project administrator completes these maintenance tasks each month. If they 
 
    [.devcontainer/devcontainer.json](.devcontainer/devcontainer.json) repeats the Node major and the Yarn version, because the dev container feature has no way to read `.node-version` or `packageManager`. Update those pins in the same change.
 
-1. Update the Ruby pin to the version GitHub Pages is running. `Gemfile.lock` is gitignored, so this change is [.ruby-version](.ruby-version) and the Ruby minor in the dev container image.
+1. Update the Ruby pin to the 3.3 patch that GitHub Actions can install, staying on the series GitHub Pages is running. `Gemfile.lock` is gitignored, so this change is [.ruby-version](.ruby-version) and the Ruby minor in the dev container image.
 
    ```sh
    curl -s https://pages.github.com/versions.json | jq -r .ruby > .ruby-version
