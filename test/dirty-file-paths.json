@@ -1,0 +1,77 @@
+[
+  {
+    "path": "/.*\\.png$",
+    "dirty": true,
+    "advice": "Only use WebP for bitmap images https://web.dev/articles/choose-the-right-image-format"
+  },
+  {
+    "path": "/.*\\.jpg$",
+    "dirty": true,
+    "advice": "Only use WebP for bitmap images https://web.dev/articles/choose-the-right-image-format"
+  },
+  {
+    "path": "/.*\\.jpeg$",
+    "dirty": true,
+    "advice": "Only use WebP for bitmap images https://web.dev/articles/choose-the-right-image-format"
+  },
+  {
+    "path": "/.*\\.gif$",
+    "dirty": true,
+    "advice": "Only use WebP for bitmap images https://web.dev/articles/choose-the-right-image-format"
+  },
+  {
+    "path": "/.*\\.woff$",
+    "dirty": true,
+    "advice": "Only use WOFF2 for fonts https://web.dev/learn/performance/optimize-web-fonts"
+  },
+  {
+    "path": "/.*\\.eot$",
+    "dirty": true,
+    "advice": "Only use WOFF2 for fonts https://web.dev/learn/performance/optimize-web-fonts"
+  },
+  {
+    "path": "/.*\\.ttf$",
+    "dirty": true,
+    "advice": "Only use WOFF2 for fonts https://web.dev/learn/performance/optimize-web-fonts"
+  },
+  {
+    "path": "/.*\\.htm$",
+    "dirty": true,
+    "advice": "Prefer to use .html file extension"
+  },
+  {
+    "path": "/.*\\.ogv$",
+    "dirty": true,
+    "advice": "Only use .webm for video files"
+  },
+  {
+    "path": "/.*\\.mp4$",
+    "dirty": true,
+    "advice": "Only use .webm for video files"
+  },
+  {
+    "path": "/.*\\.mp3$",
+    "dirty": true,
+    "advice": "Only use .webm for video files"
+  },
+  {
+    "path": "/[^/]*/[^.]*\\.ico$",
+    "dirty": true,
+    "advice": "ICO files are not recommended for modern web development"
+  },
+  {
+    "path": "/favicon\\.ico$",
+    "dirty": false,
+    "advice": "Favicon.ico is allowed for browser compatibility"
+  },
+  {
+    "path": ".",
+    "dirty": true,
+    "advice": "URLs must only use lowercase ASCII letters, numbers and dashes (except for the locale prefix, e.g., /en-US/...)"
+  },
+  {
+    "path": "^[a-z0-9/.-]*(/[a-z]+-[A-Z]{2}/)?[a-z0-9/.-]*$",
+    "dirty": false,
+    "advice": "A valid URL with lowercase ASCII letters, numbers and dashes (except for the locale prefix, e.g., /en-US/...)"
+  }
+]
