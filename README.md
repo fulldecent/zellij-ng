@@ -1,54 +1,30 @@
-# Horses website
+# Zellij NG
 
-> [!TIP]
-> This template is a starting point you can use for every collaboratively-edited HTML website. We offer:
->
-> * A build that matches the [github-pages](https://github.com/github/pages-gem) gem, and a test that reads the built HTML
-> * Continuous integration to [check formatting](.github/workflows/lint.yml), then [build, test, and deploy](.github/workflows/build-test-deploy.yml)
-> * Modern [EditorConfig](.editorconfig), [.gitignore](.gitignore) and linting
->
-> What is in-scope for this template?
->
-> We the people who publish HTML together, in order to keep one build that matches GitHub Pages and to make a website inviting for more editors, maintain this starting point.
->
-> Pages live under [source/](source/). The Ruby version and the Node.js version are pinned in this repository. GitHub Pages publishes the result.
->
-> This project will not include extra reporting and analisys tools. There are a couple scripts in there which are plenty for you to use and study.
->
-> And now below is the template, shown for a specific hypothetical project, enjoy!
+[![Lint](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml) [![Build, test, deploy](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml)
 
-[![Lint](https://github.com/fulldecent/github-pages-template/actions/workflows/lint.yml/badge.svg)](https://github.com/fulldecent/github-pages-template/actions/workflows/lint.yml) [![Build, test, deploy](https://github.com/fulldecent/github-pages-template/actions/workflows/build-test-deploy.yml/badge.svg)](https://github.com/fulldecent/github-pages-template/actions/workflows/build-test-deploy.yml)
+A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one.
 
-A one-page album about horses, with a small experiment on coat color.
+The site offers:
 
-Our site offers:
+* A version table of our latest release and the Zellij plugin we started from
+* Screenshots of the published bars and windows
+* Links to each public repository
 
-* A home page you can replace with your own pages
-* An experiment that sends each visitor to one variant and remembers the choice
-* Setup for the Ruby and Node.js versions the build and the tests expect
-
-[ Imagine a photo here of the horses album open on a laptop. ]
-
-> [!NOTE]
-> Replace the project name, description, picture and badge URLs with your own. Show the site before asking people to read further.
+![Compact bar screenshot from the catalog](source/screenshots/zellij-compact-bar-ng.svg)
 
 ## Try it out
 
-The site is published at <https://fulldecent.github.io/github-pages-template/>. Open it and read the page. The coat-color experiment is at <https://fulldecent.github.io/github-pages-template/experiment-template/page-to-test>.
-
-> [!NOTE]
-> Replace these addresses with your published site. Delete this section when the site has no public page yet.
+The site is published at <https://fulldecent.github.io/zellij-ng/>. Open it and read the page.
 
 ## Usage
 
-Read the album on the home page. Open the coat-color experiment and reload the page. The same visitor stays on the same variant.
+Read the version table first. Our release is the latest GitHub release of that plugin. The upstream version is the Zellij tag of the stock plugin named in that repository. When Zellij ships a newer release than that upstream version, compare the stock plugin and collect the features we still want.
 
-> [!NOTE]
-> Explain how to use your project.
+Then open a plugin section, look at the screenshot, and follow the repository link for install instructions.
 
 ## Development
 
-Thank you for taking an interest in improving our horses website and the websites of people who started from this project!
+Thank you for taking an interest in improving this catalog.
 
 _In production (GitHub Actions), the environment is set up by the workflows in [.github/workflows/](.github/workflows/)._
 
@@ -73,8 +49,6 @@ Or install the toolchain on the host:
    yarn install
    ```
 
-   For a Node.js module or command-line tool, start from [node.js-template](https://github.com/fulldecent/node.js-template).
-
 `yarn build:jekyll` and `yarn dev` run Jekyll through `rv run bundle exec`. A `bundle` taken from Homebrew uses a different Ruby than [.ruby-version](.ruby-version) and fails looking for `exe/bundle`.
 
 Build the HTML:
@@ -93,7 +67,7 @@ yarn dev
 
 Open <http://127.0.0.1:4000>. The console prints the address when the port differs.
 
-Editors change HTML under [source/](source/). The home page is [source/index.html](source/index.html). The experiment layout is [source/_layouts/experiment.html](source/_layouts/experiment.html).
+Editors change HTML under [source/](source/). The home page is [source/index.html](source/index.html). Screenshots live in [source/screenshots/](source/screenshots/).
 
 Open this folder in VS Code, allow "Reopen in Container", and install the recommended extensions. That installs formatting and linting for this repository.
 
@@ -127,10 +101,7 @@ Prettier's cache lives in `cache/` and is written only by `--write`. A lint-only
 
 A push to the default branch publishes the site. The deploy job in [build-test-deploy.yml](.github/workflows/build-test-deploy.yml) uploads the `build/` artifact to GitHub Pages.
 
-A git tag names a revision of this project. Cite that tag when you describe which revision you started from.
-
-> [!NOTE]
-> Replace this with how your site is published.
+When a plugin publishes a new release, or when Zellij publishes a new release, update the version table and the screenshot for that plugin.
 
 ### Maintenance
 
@@ -155,21 +126,20 @@ The project administrator completes these maintenance tasks each month. If they 
    rv run bundle install
    ```
 
+1. Compare each plugin release and each upstream Zellij plugin version with the table on the site. Update the table, the introduction, and the screenshot when they drift.
+
 ## Project scope
 
-We are people who keep a shared page about horses and want new editors to be able to change it with us.
+We keep a public catalog of the Zellij plugins we have published, so a visitor can see each plugin and so we can see when upstream Zellij has moved.
 
-This site is one album page and one coat-color experiment. The pages stay as HTML that GitHub Pages can build.
+This site lists published plugins only. Each entry has a screenshot, a short introduction, a public repository URL, our latest release, and the Zellij version of the stock plugin we started from.
 
-A change that needs a server at request time is outside this site. The page is files in a repository, built ahead of time.
-
-> [!NOTE]
-> Introduce your community, explain what is in scope, and say what is out of scope.
+A plugin that is not published stays off this site. Install steps stay in each plugin repository.
 
 ## References
 
 1. We use title case only for proper nouns, including the name of our project.
-1. This project is built based on [best practices documented in github-pages-template](https://github.com/fulldecent/github-pages-template), release 1.8.0.
+1. This project is built based on [best practices documented in github-pages-template](https://github.com/fulldecent/github-pages-template), release 1.9.0.
 1. This project is built based on [best practices documented in project-template](https://github.com/fulldecent/project-template), release v1.4.1.
 1. This project is released under the [MIT license](./LICENSE.md).
 1. [EditorConfig](.editorconfig) and the top of [.gitignore](.gitignore) are taken from project-template release v1.4.1. The rules that follow are `/build`, `/cache`, and `/.yarn`, then [GitHubPages.gitignore](https://github.com/github/gitignore/blob/main/GitHubPages.gitignore) and [Node.gitignore](https://github.com/github/gitignore/blob/main/Node.gitignore). The Node paste repeats the `.env` lines.
@@ -177,6 +147,4 @@ A change that needs a server at request time is outside this site. The page is f
 1. `.yarnrc.yml` sets `npmMinimalAgeGate` to 0 and `approvedGitRepositories` to `"**"`. [Yarn: Security](https://yarnpkg.com/features/security)
 1. We use the github-pages gem. GitHub Pages [builds with the versions on pages.github.com](https://pages.github.com/versions/) and ignores `Gemfile.lock`, which is why that file is gitignored. [pages-gem issue 768](https://github.com/github/pages-gem/issues/768)
 1. For Mac, [OrbStack](https://orbstack.dev/) runs the dev container. [Colima](https://github.com/abiosoft/colima?tab=readme-ov-file#installation) is an open-source Docker host and is about 5x slower for this workload.
-
-> [!NOTE]
-> Carefully consider which license to apply to your project and replace the copyright line in [LICENSE.md](LICENSE.md). Cite external sources that materially informed your decisions, including the release of github-pages-template you used.
+1. Compact bar, tab bar, status bar, session manager, layout manager, and theme picker name their stock sources in those repositories. About and strider name Zellij 0.46.1. Current Zellij is [0.46.1](https://github.com/zellij-org/zellij/releases/tag/v0.46.1).

@@ -1,167 +1,290 @@
 ---
+title: Zellij NG
 ---
 <!doctype html>
 <html lang="en">
   <head>
     {% include head.html %}
-    <meta name="description" content="">
-    <meta name="author" content="">
+    <meta
+      name="description"
+      content="Published Zellij plugins that replace stock bars and windows, with screenshots and the upstream versions they follow."
+    >
+    <meta name="author" content="William Entriken">
+    <link rel="stylesheet" href="site.css">
   </head>
 
   <body>
-    <nav class="navbar navbar-dark bg-dark">
-      <div class="container">
-        <h1 class="navbar-brand mb-0">My first website about horses</h1>
-      </div>
-    </nav>
+    <header>
+      <h1>Zellij NG</h1>
+      <p class="lead">
+        These plugins replace stock Zellij bars and windows. Each one keeps the stock job, follows the active theme, and
+        ships a signed wasm. The table records our latest release and the Zellij version of the plugin we started from,
+        so a newer Zellij release is a signal to collect upstream changes.
+      </p>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#versions">Versions</a></li>
+          <li><a href="#bars">Bars</a></li>
+          <li><a href="#windows">Windows</a></li>
+        </ul>
+      </nav>
+    </header>
 
-    <section class="jumbotron text-center">
-      <div class="container">
-        <h1 class="jumbotron-heading">Album example</h1>
-        <p class="lead text-muted">
-          Something short and leading about the collection below—its contents, the creator, etc. Make it short and
-          sweet, but not too short so folks don't simply skip over it entirely.
-        </p>
+    <main>
+      <section id="versions">
+        <h2>Versions</h2>
         <p>
-          <a href="/" class="btn btn-primary">Main call to action</a>
-          <a href="/" class="btn btn-outline-secondary bg-white">Secondary action</a>
+          Current Zellij is
+          <a href="https://github.com/zellij-org/zellij/releases/tag/v0.46.1">0.46.1</a>. When that number moves past
+          the upstream column, compare the stock plugin and bring over the features we still want.
         </p>
-      </div>
-    </section>
-
-    <div class="album text-muted">
-      <div class="container">
-        <div class="row">
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
-
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
-            </p>
-          </div>
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
-
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
-            </p>
-          </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Plugin</th>
+                <th scope="col">Our release</th>
+                <th scope="col">Upstream plugin</th>
+                <th scope="col">Upstream version</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><a href="#compact-bar">Compact bar</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-compact-bar-ng/releases/tag/v1.0.0">1.0.0</a></td>
+                <td>
+                  <a href="https://github.com/zellij-org/zellij/tree/v0.45.1/default-plugins/compact-bar"
+                    >compact-bar</a
+                  >
+                </td>
+                <td>0.45.1</td>
+              </tr>
+              <tr>
+                <td><a href="#tab-bar">Tab bar</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-tab-bar-ng/releases/tag/v1.0.0">1.0.0</a></td>
+                <td><a href="https://github.com/zellij-org/zellij/tree/v0.45.1/default-plugins/tab-bar">tab-bar</a></td>
+                <td>0.45.1</td>
+              </tr>
+              <tr>
+                <td><a href="#status-bar">Status bar</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-status-bar-ng/releases/tag/v1.2.0">1.2.0</a></td>
+                <td>
+                  <a href="https://github.com/zellij-org/zellij/tree/v0.45.1/default-plugins/status-bar">status-bar</a>
+                </td>
+                <td>0.45.1</td>
+              </tr>
+              <tr>
+                <td><a href="#session-manager">Session manager</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-session-manager-ng/releases/tag/v1.0.0">1.0.0</a></td>
+                <td>
+                  <a href="https://github.com/zellij-org/zellij/tree/v0.45.1/default-plugins/session-manager"
+                    >session-manager</a
+                  >
+                </td>
+                <td>0.45.1</td>
+              </tr>
+              <tr>
+                <td><a href="#layout-manager">Layout manager</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-layout-manager-ng/releases/tag/v1.1.0">1.1.0</a></td>
+                <td>
+                  <a href="https://github.com/zellij-org/zellij/tree/v0.45.1/default-plugins/layout-manager"
+                    >layout-manager</a
+                  >
+                </td>
+                <td>0.45.1</td>
+              </tr>
+              <tr>
+                <td><a href="#theme-picker">Theme picker</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-theme-picker-ng/releases/tag/v1.0.0">1.0.0</a></td>
+                <td>
+                  <a href="https://github.com/zellij-org/zellij/tree/v0.45.1/default-plugins/configuration"
+                    >configuration</a
+                  >
+                </td>
+                <td>0.45.1</td>
+              </tr>
+              <tr>
+                <td><a href="#about">About</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-about-ng/releases/tag/v1.1.0">1.1.0</a></td>
+                <td><a href="https://github.com/zellij-org/zellij/tree/v0.46.1/default-plugins/about">about</a></td>
+                <td>0.46.1</td>
+              </tr>
+              <tr>
+                <td><a href="#strider">Strider</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-strider-ng/releases/tag/v1.1.0">1.1.0</a></td>
+                <td><a href="https://github.com/zellij-org/zellij/tree/v0.46.1/default-plugins/strider">strider</a></td>
+                <td>0.46.1</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-        <div class="row">
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
+      </section>
 
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
+      <section id="bars">
+        <h2>Bars</h2>
+
+        <article class="plugin" id="compact-bar">
+          <img
+            src="screenshots/zellij-compact-bar-ng.svg"
+            alt="Compact bar with Zellij, the session name, the mode, ribbon tabs, and key hints"
+            width="1344"
+            height="21"
+          >
+          <div>
+            <h3>Compact bar</h3>
+            <p>
+              A one-row replacement for Zellij’s compact-bar. Zellij, the session name, and the mode sit on the left.
+              Ribbon tabs fill the middle. Key hints sit on the right.
+            </p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-compact-bar-ng"
+                >github.com/fulldecent/zellij-compact-bar-ng</a
+              >
             </p>
           </div>
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
+        </article>
 
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
+        <article class="plugin" id="tab-bar">
+          <img
+            src="screenshots/zellij-tab-bar-ng.svg"
+            alt="Tab bar with the session placard, three ribbon tabs, and a plus button"
+            width="768"
+            height="21"
+          >
+          <div>
+            <h3>Tab bar</h3>
+            <p>
+              A drop-in replacement for Zellij’s default tab-bar. Ribbon tabs, a session placard, and a plus button stay
+              inside the terminal width.
+            </p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-tab-bar-ng">github.com/fulldecent/zellij-tab-bar-ng</a>
             </p>
           </div>
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
+        </article>
 
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
+        <article class="plugin" id="status-bar">
+          <img
+            src="screenshots/zellij-status-bar-ng.svg"
+            alt="Status bar at 80 columns with nano-style key hints"
+            width="768"
+            height="21"
+          >
+          <div>
+            <h3>Status bar</h3>
+            <p>
+              A drop-in replacement for Zellij’s default status-bar. Key hints follow GNU nano, stay inside the terminal
+              width, and run when clicked.
+            </p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-status-bar-ng"
+                >github.com/fulldecent/zellij-status-bar-ng</a
+              >
             </p>
           </div>
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
+        </article>
+      </section>
 
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
+      <section id="windows">
+        <h2>Windows</h2>
+
+        <article class="plugin" id="session-manager">
+          <img
+            src="screenshots/zellij-session-manager-ng.svg"
+            alt="Session manager list with Find and running sessions"
+            width="691"
+            height="380"
+          >
+          <div>
+            <h3>Session manager</h3>
+            <p>
+              A window for the sessions on this machine. Attach to a running session, resurrect a saved one, or start a
+              new session from a layout.
+            </p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-session-manager-ng"
+                >github.com/fulldecent/zellij-session-manager-ng</a
+              >
             </p>
           </div>
-        </div>
-        <div class="row">
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
+        </article>
 
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
+        <article class="plugin" id="layout-manager">
+          <img
+            src="screenshots/zellij-layout-manager-ng.svg"
+            alt="Layout manager list of built-in layouts"
+            width="691"
+            height="465"
+          >
+          <div>
+            <h3>Layout manager</h3>
+            <p>
+              A window for choosing a Zellij layout. Open one as new tabs, apply one to the session, or save a new
+              layout from the session or from pasted KDL.
+            </p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-layout-manager-ng"
+                >github.com/fulldecent/zellij-layout-manager-ng</a
+              >
             </p>
           </div>
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
+        </article>
 
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
+        <article class="plugin" id="theme-picker">
+          <img
+            src="screenshots/zellij-theme-picker-ng.svg"
+            alt="Theme picker list of Zellij themes"
+            width="691"
+            height="380"
+          >
+          <div>
+            <h3>Theme picker</h3>
+            <p>
+              A window for choosing a Zellij theme. The theme changes as you move through the list. Enter applies the
+              checked boxes. Esc puts the previous theme back.
+            </p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-theme-picker-ng"
+                >github.com/fulldecent/zellij-theme-picker-ng</a
+              >
             </p>
           </div>
-          <div class="col">
-            <img
-              src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABAQAAAAA3bvkkAAAACklEQVR4AWNgAAAAAgABc3UBGAAAAABJRU5ErkJggg=="
-              alt="Card image cap"
-              width="350"
-              height="150"
-            >
+        </article>
 
-            <p class="card-text">
-              This is a wider card with supporting text below as a natural lead-in to additional content. This content
-              is a little bit longer.
+        <article class="plugin" id="about">
+          <img
+            src="screenshots/zellij-about-ng.svg"
+            alt="About window with release notes, a startup tip, and setup"
+            width="691"
+            height="422"
+          >
+          <div>
+            <h3>About</h3>
+            <p>A window for what is new in this Zellij version, a startup tip, and setup.</p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-about-ng">github.com/fulldecent/zellij-about-ng</a>
             </p>
           </div>
-        </div>
-      </div>
-    </div>
+        </article>
 
-    <hr>
-    <footer class="text-muted">
-      <div class="container">
-        <p>This web page was made with love and admiration by A Horse Lover.</p>
-      </div>
+        <article class="plugin" id="strider">
+          <img src="screenshots/zellij-strider-ng.svg" alt="Strider file list" width="346" height="338">
+          <div>
+            <h3>Strider</h3>
+            <p>A file list for the strider layout, and the filepicker other plugins call.</p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-strider-ng">github.com/fulldecent/zellij-strider-ng</a>
+            </p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        Install instructions and signed wasm files live in each plugin repository. This page lists only the plugins that
+        are published.
+      </p>
     </footer>
   </body>
 </html>
