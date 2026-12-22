@@ -2,13 +2,14 @@
 
 [![Lint](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml) [![Build, test, deploy](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml)
 
-A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one.
+A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one. Most replace a stock Zellij plugin. Update check is a window for installed plugin versions. The site also publishes the style guide those plugins follow.
 
 The site offers:
 
 * A version table of our latest release and the Zellij plugin we started from
 * Screenshots of the published bars and windows
 * Links to each public repository
+* The style guide for buttons, ribbons, colors, capital letters, and popup titles
 
 ![Compact bar screenshot from the catalog](source/screenshots/zellij-compact-bar-ng.svg)
 
@@ -20,7 +21,7 @@ The site is published at <https://fulldecent.github.io/zellij-ng/>. Open it and 
 
 Read the version table first. Our release is the latest GitHub release of that plugin. The upstream version is the Zellij tag of the stock plugin named in that repository. When Zellij ships a newer release than that upstream version, compare the stock plugin and collect the features we still want.
 
-Then open a plugin section, look at the screenshot, and follow the repository link for install instructions.
+Then open a plugin section, look at the screenshot, and follow the repository link for install instructions. The style guide is linked from the home page.
 
 ## Development
 
@@ -67,7 +68,7 @@ yarn dev
 
 Open <http://127.0.0.1:4000>. The console prints the address when the port differs.
 
-Editors change HTML under [source/](source/). The home page is [source/index.html](source/index.html). Screenshots live in [source/screenshots/](source/screenshots/).
+Editors change HTML under [source/](source/). The home page is [source/index.html](source/index.html). The style guide is [source/style-guide.html](source/style-guide.html). Screenshots live in [source/screenshots/](source/screenshots/).
 
 Open this folder in VS Code, allow "Reopen in Container", and install the recommended extensions. That installs formatting and linting for this repository.
 
@@ -130,11 +131,11 @@ The project administrator completes these maintenance tasks each month. If they 
 
 ## Project scope
 
-We keep a public catalog of the Zellij plugins we have published, so a visitor can see each plugin and so we can see when upstream Zellij has moved.
+We keep a public catalog of the Zellij plugins we have published, so a visitor can see each plugin and so we can see when upstream Zellij has moved. The site also publishes the style guide those plugins share.
 
-This site lists published plugins only. Each entry has a screenshot, a short introduction, a public repository URL, our latest release, and the Zellij version of the stock plugin we started from.
+This site lists published plugins only. Each entry has a screenshot, a short introduction, a public repository URL, our latest release, and the Zellij version of the stock plugin we started from. A plugin with no stock source records none in those two columns.
 
-A plugin that is not published stays off this site. Install steps stay in each plugin repository.
+A plugin that is not published stays off this site. Install steps stay in each plugin repository. The style guide is a page on this site. It is not a plugin entry.
 
 ## References
 
@@ -147,4 +148,4 @@ A plugin that is not published stays off this site. Install steps stay in each p
 1. `.yarnrc.yml` sets `npmMinimalAgeGate` to 0 and `approvedGitRepositories` to `"**"`. [Yarn: Security](https://yarnpkg.com/features/security)
 1. We use the github-pages gem. GitHub Pages [builds with the versions on pages.github.com](https://pages.github.com/versions/) and ignores `Gemfile.lock`, which is why that file is gitignored. [pages-gem issue 768](https://github.com/github/pages-gem/issues/768)
 1. For Mac, [OrbStack](https://orbstack.dev/) runs the dev container. [Colima](https://github.com/abiosoft/colima?tab=readme-ov-file#installation) is an open-source Docker host and is about 5x slower for this workload.
-1. Each plugin README records the Zellij tag and commit of the stock plugin it follows. Those plugins follow Zellij 0.46.1, commit [af1cb35679f933382fd846325babe1a080508c5c](https://github.com/zellij-org/zellij/commit/af1cb35679f933382fd846325babe1a080508c5c). Current Zellij is [0.46.1](https://github.com/zellij-org/zellij/releases/tag/v0.46.1).
+1. Each plugin README records the Zellij tag and commit of the stock plugin it follows. Those plugins follow Zellij 0.46.1, commit [af1cb35679f933382fd846325babe1a080508c5c](https://github.com/zellij-org/zellij/commit/af1cb35679f933382fd846325babe1a080508c5c). Update check has no stock Zellij plugin. Current Zellij is [0.46.1](https://github.com/zellij-org/zellij/releases/tag/v0.46.1).

@@ -7,7 +7,7 @@ title: Zellij NG
     {% include head.html %}
     <meta
       name="description"
-      content="Published Zellij plugins that replace stock bars and windows, with screenshots and the upstream versions they follow."
+      content="Published Zellij NG plugins, including stock replacements and the update check window, with screenshots and release versions."
     >
     <meta name="author" content="William Entriken">
     <link rel="stylesheet" href="site.css">
@@ -17,15 +17,17 @@ title: Zellij NG
     <header>
       <h1>Zellij NG</h1>
       <p class="lead">
-        These plugins replace stock Zellij bars and windows. Each one keeps the stock job, follows the active theme, and
-        ships a signed wasm. The table records our latest release and the Zellij version of the plugin we started from,
-        so a newer Zellij release is a signal to collect upstream changes.
+        These are the published Zellij NG bars and windows. Most replace a stock Zellij plugin and keep that job. Update
+        check is a window for installed plugin versions. Each one follows the active theme and ships a signed wasm. The
+        table records our latest release and the Zellij version of the stock plugin we started from, or none when there
+        is no stock source.
       </p>
-      <nav aria-label="On this page">
+      <nav aria-label="Catalog">
         <ul>
           <li><a href="#versions">Versions</a></li>
           <li><a href="#bars">Bars</a></li>
           <li><a href="#windows">Windows</a></li>
+          <li><a href="style-guide">Style guide</a></li>
         </ul>
       </nav>
     </header>
@@ -114,6 +116,12 @@ title: Zellij NG
                 <td><a href="https://github.com/fulldecent/zellij-strider-ng/releases/tag/v1.1.0">1.1.0</a></td>
                 <td><a href="https://github.com/zellij-org/zellij/tree/v0.46.1/default-plugins/strider">strider</a></td>
                 <td>0.46.1</td>
+              </tr>
+              <tr>
+                <td><a href="#update-check">Update check</a></td>
+                <td><a href="https://github.com/fulldecent/zellij-update-check-ng/releases/tag/v1.0.0">1.0.0</a></td>
+                <td>none</td>
+                <td>none</td>
               </tr>
             </tbody>
           </table>
@@ -277,13 +285,42 @@ title: Zellij NG
             </p>
           </div>
         </article>
+
+        <article class="plugin" id="update-check">
+          <img
+            src="screenshots/zellij-update-check-ng.svg"
+            alt="Plugin version window after the permission grant"
+            width="691"
+            height="380"
+          >
+          <div>
+            <h3>Update check</h3>
+            <p>
+              A window for the plugin wasm files in the plugins folder. Each row shows the installed version, the latest
+              version, and whether that plugin is current.
+            </p>
+            <p class="meta">
+              <a href="https://github.com/fulldecent/zellij-update-check-ng"
+                >github.com/fulldecent/zellij-update-check-ng</a
+              >
+            </p>
+          </div>
+        </article>
+      </section>
+
+      <section id="style">
+        <h2>Style guide</h2>
+        <p>
+          The bars and windows share one set of buttons, ribbons, colors, capital letters, and popup titles. Those rules
+          are on the <a href="style-guide">style guide</a>.
+        </p>
       </section>
     </main>
 
     <footer>
       <p>
         Install instructions and signed wasm files live in each plugin repository. This page lists only the plugins that
-        are published.
+        are published. The <a href="style-guide">style guide</a> is the shared control rules for those plugins.
       </p>
     </footer>
   </body>
