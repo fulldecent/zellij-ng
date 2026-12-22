@@ -2,7 +2,7 @@
 
 [![Lint](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml) [![Build, test, deploy](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml)
 
-A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one. The site also publishes the style guide those plugins follow.
+A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one. Most replace a stock Zellij plugin. Update check is a window for installed plugin versions. The site also publishes the style guide those plugins follow.
 
 The site offers:
 
