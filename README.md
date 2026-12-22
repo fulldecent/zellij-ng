@@ -133,7 +133,7 @@ The project administrator completes these maintenance tasks each month. If they 
 
 We keep a public catalog of the Zellij plugins we have published, so a visitor can see each plugin and so we can see when upstream Zellij has moved. The site also publishes the style guide those plugins share.
 
-This site lists published plugins only. Each entry has a screenshot, a short introduction, a public repository URL, our latest release, and the Zellij version of the stock plugin we started from.
+This site lists published plugins only. Each entry has a screenshot, a short introduction, a public repository URL, our latest release, and the Zellij version of the stock plugin we started from. A plugin with no stock source records none in those two columns.
 
 A plugin that is not published stays off this site. Install steps stay in each plugin repository. The style guide is a page on this site. It is not a plugin entry.
 
@@ -148,4 +148,4 @@ A plugin that is not published stays off this site. Install steps stay in each p
 1. `.yarnrc.yml` sets `npmMinimalAgeGate` to 0 and `approvedGitRepositories` to `"**"`. [Yarn: Security](https://yarnpkg.com/features/security)
 1. We use the github-pages gem. GitHub Pages [builds with the versions on pages.github.com](https://pages.github.com/versions/) and ignores `Gemfile.lock`, which is why that file is gitignored. [pages-gem issue 768](https://github.com/github/pages-gem/issues/768)
 1. For Mac, [OrbStack](https://orbstack.dev/) runs the dev container. [Colima](https://github.com/abiosoft/colima?tab=readme-ov-file#installation) is an open-source Docker host and is about 5x slower for this workload.
-1. Compact bar, tab bar, status bar, session manager, layout manager, and theme picker name their stock sources in those repositories. About and strider name Zellij 0.46.1. Current Zellij is [0.46.1](https://github.com/zellij-org/zellij/releases/tag/v0.46.1).
+1. Compact bar, tab bar, status bar, session manager, layout manager, and theme picker name their stock sources in those repositories. About and strider name Zellij 0.46.1. Update check has no stock Zellij plugin. Current Zellij is [0.46.1](https://github.com/zellij-org/zellij/releases/tag/v0.46.1).
