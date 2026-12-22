@@ -1,0 +1,388 @@
+---
+title: Style guide
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    {% include head.html %}
+    <meta
+      name="description"
+      content="Rules for buttons, ribbons, colors, capital letters, and popup titles on the published Zellij NG plugins."
+    >
+    <meta name="author" content="William Entriken">
+    <link rel="stylesheet" href="{{ site.url }}/site.css">
+  </head>
+
+  <body>
+    <header>
+      <h1>Style guide</h1>
+      <p class="lead">
+        These rules cover the controls on the published Zellij NG plugins. A button, a mode word, and a tab are built
+        from the same small pieces, and they share one set of colors, spacing, and capital letters.
+      </p>
+      <p>
+        The implementations are
+        <a href="https://github.com/fulldecent/zellij-status-bar-ng">zellij-status-bar-ng</a> 1.2.0,
+        <a href="https://github.com/fulldecent/zellij-compact-bar-ng">zellij-compact-bar-ng</a> 1.0.0, and
+        <a href="https://github.com/fulldecent/zellij-tab-bar-ng">zellij-tab-bar-ng</a> 1.0.0. A popup window uses the
+        same button rules, and it puts the breadcrumb in the pane title.
+      </p>
+      <nav aria-label="Style guide">
+        <ul>
+          <li><a href="{{ site.url }}/">Catalog</a></li>
+          <li><a href="#atoms">Atoms</a></li>
+          <li><a href="#molecules">Molecules</a></li>
+          <li><a href="#colors">Colors</a></li>
+          <li><a href="#capital-letters">Capital letters</a></li>
+          <li><a href="#popup-window">Popup window</a></li>
+          <li><a href="#tabs">Tabs</a></li>
+          <li><a href="#scope">Scope</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main class="guide">
+      <section id="atoms">
+        <h2>Atoms</h2>
+        <p>
+          An atom is one piece that does not contain another control.
+          <a href="https://atomicdesign.bradfrost.com/chapter-2/">Atomic Design</a> is the source of that word.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Atom</th>
+                <th scope="col">What it is</th>
+                <th scope="col">Click</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Key</td>
+                <td>
+                  The glyph for one key, such as <code>^H</code>, <code>N</code>, <code>ENTER</code>, <code>ESC</code>,
+                  or <code>⌥N</code>
+                </td>
+                <td>Yes, when it names an action</td>
+              </tr>
+              <tr>
+                <td>Label</td>
+                <td>The words after a key, such as <code>Move</code> or <code>New Pane</code></td>
+                <td>Yes, when it belongs to a labeled button</td>
+              </tr>
+              <tr>
+                <td>Pad</td>
+                <td>One space on the left or the right of a labeled button</td>
+                <td>Yes. It uses the same click as that button</td>
+              </tr>
+              <tr>
+                <td>Prefix</td>
+                <td><code>Ctrl +</code> or <code>Alt +</code> in front of a group</td>
+                <td>No. Its last space can become the next button’s left pad</td>
+              </tr>
+              <tr>
+                <td>Help title</td>
+                <td>
+                  <code>Renaming Pane</code>, <code>Renaming Tab</code>, <code>Entering Search Term</code>, or
+                  <code>Searching</code>
+                </td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Mode word</td>
+                <td>The current mode, printed from the mode’s debug name</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Cut marker</td>
+                <td>A reversed key, then a space and <code>...</code>, when the row runs out of room</td>
+                <td>No</td>
+              </tr>
+              <tr>
+                <td>Ellipsis</td>
+                <td><code>...</code> alone, when nothing else fits</td>
+                <td>No</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>A space with no click is margin. It paints with the bar and it does not light up.</p>
+      </section>
+
+      <section id="molecules">
+        <h2>Molecules</h2>
+        <p>A molecule is a control made of atoms.</p>
+
+        <h3>Labeled button</h3>
+        <p>A labeled button is a key, a label, and one pad on each side. The four pieces share one click.</p>
+        <p>
+          <code>^H Move</code> is the key <code>^H</code>, a space, the label <code>Move</code>, and one space on each
+          side:
+        </p>
+        <pre><code> ^H Move </code></pre>
+        <p>The space before <code>^</code> and the space after <code>e</code> are part of the button.</p>
+        <p>
+          Idle, the key is reversed: dark text on a light fill. The label and the two pads use the bar: light text on
+          the bar fill.
+        </p>
+        <p>
+          Hover paints every cell of that click with the reversed colors. The key stays dark on light. The label and
+          both pads become dark on light with it. The words do not change.
+        </p>
+        <p>A click on any of those cells runs that button’s action.</p>
+        <p>
+          The two spaces written after a label are split. The first is this button’s right pad. The second is the next
+          labeled button’s left pad. When the next control is not a labeled button, that second space stays margin.
+        </p>
+        <p>
+          <code>Ctrl +</code>, <code>Alt +</code>, and a help title end with a space. That last space is the left pad of
+          the labeled button that follows. A help title that does not fit is two spaces, and the same rule takes the
+          last of those two.
+        </p>
+
+        <h3>Key with no name</h3>
+        <p>
+          A key with no label is reversed while idle. Hover turns that key back to light text on the dark bar. The
+          spaces beside it are not part of the key.
+        </p>
+        <p>This is the abbreviated form, such as <code>^H</code> after the word <code>Move</code> has been dropped.</p>
+
+        <h3>A run of keys</h3>
+        <p>
+          <code>HJKL</code>, <code>HL</code>, <code>[]</code>, <code>⌥←↓↑→</code>, and <code>⌥+-</code> are one key per
+          letter. Each letter is its own click. Hover reverses only the letter under the pointer, from dark-on-light
+          back to light-on-dark.
+        </p>
+        <p>The words after the run, such as <code>Change Focus</code>, are not a click. They do not light up.</p>
+
+        <h3>Mode placard</h3>
+        <p>
+          The compact bar prints the mode once, on the left, in uppercase, with one space on each side:
+          <code> PANE </code>, <code> TAB </code>, <code> RESIZE </code>, <code> MOVE </code>, <code> SCROLL </code>,
+          <code> SESSION </code>, <code> TMUX </code>.
+        </p>
+        <p>
+          <code>SCROLL</code> is the debug name of scroll. <code>SESSION</code> is the debug name of session. The right
+          side of the compact bar is the keys only.
+        </p>
+        <p>
+          The status bar prints a title-case heading in front of its keys: <code>Pane</code>, <code>Tab</code>,
+          <code>Resize</code>, <code>Move</code>, <code>Search</code> for scroll, <code>Session</code>,
+          <code>Tmux</code>.
+        </p>
+        <p>
+          Normal is <code>text_unselected.emphasis_2</code>. Locked is <code>text_unselected.emphasis_3</code>. Every
+          other mode is <code>text_unselected.emphasis_0</code>. The word is bold. When the bar is dimmed, the word uses
+          the ordinary text color and italic.
+        </p>
+
+        <h3>Space between the tabs and the keys</h3>
+        <p>
+          On the compact bar, a labeled hint already contains its left pad, so one more space separates it from the
+          tabs. A key-only hint has no pad, so two spaces separate it from the tabs. In both cases the glyph has two
+          spaces in front of it.
+        </p>
+        <p>That left pad is taken from the separator. The glyph does not move right to make room for it.</p>
+
+        <h3>A row that does not fit</h3>
+        <p>The row keeps the widest form that fits, in this order:</p>
+        <ol>
+          <li>Every button uses its full label.</li>
+          <li>Every button uses its short label.</li>
+          <li>Labels drop from the right. A dropped button leaves its key.</li>
+          <li>
+            Keys drop from the right. The last key that still shows is a cut marker: the key, reversed, with no click,
+            then a space and <code>...</code>.
+          </li>
+          <li>An orange <code>...</code> with no click.</li>
+        </ol>
+        <p>Complete keys in front of a cut marker keep their clicks. The cut marker does not.</p>
+        <p>
+          When a help title fills the wider budget and the buttons disappear, the narrower row is kept. Rename at 17
+          columns is that case. The title is 16 columns:
+        </p>
+        <pre><code> Renaming Pane  </code></pre>
+        <p>The buttons come back from the 15-column row:</p>
+        <pre><code>  ESC Done  </code></pre>
+      </section>
+
+      <section id="colors">
+        <h2>Colors</h2>
+        <p>
+          Steady-state colors come from the Zellij theme after a mode update. The indexes below are the fallback before
+          that update, from <code>Styling::from(default_palette())</code>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Role</th>
+                <th scope="col">Theme field</th>
+                <th scope="col">Fallback</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Bar fill</td>
+                <td><code>text_unselected.background</code></td>
+                <td>16</td>
+              </tr>
+              <tr>
+                <td>Reversed key, and a labeled button on hover</td>
+                <td><code>ribbon_unselected.base</code> on <code>ribbon_unselected.background</code></td>
+                <td>16 on 245</td>
+              </tr>
+              <tr>
+                <td>Label and margin</td>
+                <td><code>ribbon_unselected.background</code> on the bar</td>
+                <td>245 on 16</td>
+              </tr>
+              <tr>
+                <td><code>Ctrl +</code></td>
+                <td><code>text_unselected.base</code>, bold</td>
+                <td>255</td>
+              </tr>
+              <tr>
+                <td><code>Alt +</code>, a help title, a mode heading, and <code>...</code></td>
+                <td><code>text_unselected.emphasis_0</code></td>
+                <td>166</td>
+              </tr>
+              <tr>
+                <td>Key-only hover</td>
+                <td>light text on the dark bar</td>
+                <td>245 on 16</td>
+              </tr>
+              <tr>
+                <td>Inactive tab, idle</td>
+                <td><code>ribbon_unselected</code> text on <code>ribbon_unselected</code> fill</td>
+                <td>theme</td>
+              </tr>
+              <tr>
+                <td>Inactive tab, hover, and <code>+</code> hover</td>
+                <td><code>ribbon_hover_style()</code> text on <code>ribbon_hover_style()</code> fill</td>
+                <td>theme</td>
+              </tr>
+              <tr>
+                <td>Active tab</td>
+                <td><code>ribbon_selected</code></td>
+                <td>theme</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>
+          <code>Styling::ribbon_hover_style()</code> is the hover ribbon. Zellij 0.46 stores that section as
+          <code>ribbon_hover</code>. When the theme leaves it out, the fill is
+          <code>ribbon_unselected.emphasis_1</code> and the other colors come from <code>ribbon_unselected</code>.
+        </p>
+        <p>
+          A labeled button on hover uses the reversed colors for the whole click. It does not use the tab hover fill.
+        </p>
+      </section>
+
+      <section id="capital-letters">
+        <h2>Capital letters</h2>
+        <p>
+          Button labels use title case. Each word starts with a capital letter, including a short word:
+          <code>New Pane</code>, <code>Change Focus</code>, <code>When Done</code>, <code>Break Pane To New Tab</code>,
+          <code>Case Sensitive</code>.
+          <a href="https://developer.apple.com/design/human-interface-guidelines/buttons">Apple’s button guidance</a>
+          asks for title-style capitalization. These labels capitalize every word.
+        </p>
+        <p>
+          A short label drops words, or shortens them, and the words that remain stay in title case:
+          <code>New Pane</code> becomes <code>New</code>, <code>Change Focus</code> becomes <code>Focus</code>,
+          <code>When Done</code> becomes <code>Done</code> or <code>Back</code>.
+        </p>
+        <p>
+          Key names stay as printed. A single letter is a capital. <code>ENTER</code>, <code>ESC</code>, and
+          <code>TAB</code> are capitals because they are key names. <code>^</code> stands for Ctrl.
+          <code>⌥</code> stands for Alt.
+        </p>
+        <p>The compact mode word is the mode’s debug name in uppercase.</p>
+        <p>Help titles and the status-bar mode heading use title case. They are not buttons.</p>
+        <p>Prose, headings, and commit messages use a capital only at the start of a sentence and for a proper noun.</p>
+      </section>
+
+      <section id="popup-window">
+        <h2>Popup window</h2>
+        <p>
+          A plugin that is expected to open in a popup carries its breadcrumb in the popup title.
+          <code>rename_plugin_pane</code> sets that title, and it can change the title again while the plugin is open.
+          The same breadcrumb is not drawn again as a line inside the plugin.
+        </p>
+        <p>
+          The title is the plugin name, then <code> &gt; </code>, then the page. <code>Layouts &gt; compact</code> is
+          the layout named compact. <code>Layouts &gt; New</code> is the page for a new layout.
+        </p>
+        <p>
+          A find field that is its own input mode is a breadcrumb on the plugin name: <code>Layouts &gt; Find</code>.
+          Leaving that mode returns the title to the plugin name alone.
+        </p>
+        <p>
+          The field is labeled <code>Find:</code>. The colon is the last character of that label. <code>/</code> enters
+          the field when the field does not already have the keys, and when <code>/</code> is free to bind. Strider
+          keeps <code>/</code> for the directory Zellij opened, which is the stock strider key.
+        </p>
+      </section>
+
+      <section id="tabs">
+        <h2>Tabs</h2>
+        <p>
+          A tab is a ribbon. The active tab uses <code>ribbon_selected</code>, including while the pointer is on it. An
+          inactive tab uses <code>ribbon_unselected</code>. Hover on an inactive tab, or on <code>+</code>, uses
+          <code>ribbon_hover_style()</code>: the fill is <code>background</code> and the text is <code>base</code>.
+        </p>
+        <p>A tab clipped under two columns, including the active tab, keeps that tab’s ribbon fill.</p>
+      </section>
+
+      <section id="scope">
+        <h2>Scope</h2>
+        <p>
+          This guide is for the people who change the status bar, the compact bar, the tab bar, and a plugin that opens
+          in a popup.
+        </p>
+        <p>
+          A change to a button, a pad, a hover color, or a capital letter belongs here when the plugins should keep
+          doing it.
+        </p>
+        <p>
+          Zellij’s own pane UI, and the theme files that choose the palette, are out of scope. This guide names the
+          theme fields. It does not pick a palette.
+        </p>
+        <p>
+          The purpose of these plugins is to replace stock Zellij plugins and to recommend new ones that respect the
+          style of the upstream Zellij project. The departures are few and documented above. A deeper change that would
+          ask Zellij to change its other parts stays out of scope unless the Zellij maintainers agree.
+        </p>
+      </section>
+
+      <section id="references">
+        <h2>References</h2>
+        <ol>
+          <li>
+            Button labels use title case. Brad Frost’s
+            <a href="https://atomicdesign.bradfrost.com/chapter-2/">Atomic Design</a> is the source of the words atom
+            and molecule. Apple’s
+            <a href="https://developer.apple.com/design/human-interface-guidelines/buttons">Buttons</a> page asks for
+            title-style capitalization. Apple’s
+            <a href="https://developer.apple.com/design/human-interface-guidelines/layout">Layout</a> page sizes a hit
+            target in points. A terminal cell is the unit here, so a labeled button grows by one cell on each side.
+          </li>
+          <li>
+            The button rules started from zellij-status-bar-ng 1.1.1, zellij-compact-bar-ng 0.2.1, and zellij-tab-bar-ng
+            0.2.1. The published bars now follow Zellij 0.46.
+          </li>
+        </ol>
+      </section>
+    </main>
+
+    <footer>
+      <p>
+        <a href="{{ site.url }}/">Zellij NG</a> lists the published plugins. Install instructions and signed wasm files
+        live in each plugin repository.
+      </p>
+    </footer>
+  </body>
+</html>

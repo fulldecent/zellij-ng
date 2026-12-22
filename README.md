@@ -2,13 +2,14 @@
 
 [![Lint](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml) [![Build, test, deploy](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml)
 
-A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one.
+A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one. The site also publishes the style guide those plugins follow.
 
 The site offers:
 
 * A version table of our latest release and the Zellij plugin we started from
 * Screenshots of the published bars and windows
 * Links to each public repository
+* The style guide for buttons, ribbons, colors, capital letters, and popup titles
 
 ![Compact bar screenshot from the catalog](source/screenshots/zellij-compact-bar-ng.svg)
 
@@ -20,7 +21,7 @@ The site is published at <https://fulldecent.github.io/zellij-ng/>. Open it and 
 
 Read the version table first. Our release is the latest GitHub release of that plugin. The upstream version is the Zellij tag of the stock plugin named in that repository. When Zellij ships a newer release than that upstream version, compare the stock plugin and collect the features we still want.
 
-Then open a plugin section, look at the screenshot, and follow the repository link for install instructions.
+Then open a plugin section, look at the screenshot, and follow the repository link for install instructions. The style guide is linked from the home page.
 
 ## Development
 
@@ -67,7 +68,7 @@ yarn dev
 
 Open <http://127.0.0.1:4000>. The console prints the address when the port differs.
 
-Editors change HTML under [source/](source/). The home page is [source/index.html](source/index.html). Screenshots live in [source/screenshots/](source/screenshots/).
+Editors change HTML under [source/](source/). The home page is [source/index.html](source/index.html). The style guide is [source/style-guide.html](source/style-guide.html). Screenshots live in [source/screenshots/](source/screenshots/).
 
 Open this folder in VS Code, allow "Reopen in Container", and install the recommended extensions. That installs formatting and linting for this repository.
 
@@ -130,11 +131,11 @@ The project administrator completes these maintenance tasks each month. If they 
 
 ## Project scope
 
-We keep a public catalog of the Zellij plugins we have published, so a visitor can see each plugin and so we can see when upstream Zellij has moved.
+We keep a public catalog of the Zellij plugins we have published, so a visitor can see each plugin and so we can see when upstream Zellij has moved. The site also publishes the style guide those plugins share.
 
 This site lists published plugins only. Each entry has a screenshot, a short introduction, a public repository URL, our latest release, and the Zellij version of the stock plugin we started from.
 
-A plugin that is not published stays off this site. Install steps stay in each plugin repository.
+A plugin that is not published stays off this site. Install steps stay in each plugin repository. The style guide is a page on this site. It is not a plugin entry.
 
 ## References
 
