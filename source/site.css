@@ -113,6 +113,38 @@ td {
   color: var(--muted);
 }
 
+td.sample {
+  background-color: #1a2117;
+  background-image: url("sample-cell.svg");
+  background-repeat: repeat;
+  vertical-align: middle;
+}
+
+.sample-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 0.85rem;
+  align-items: center;
+}
+
+td.sample img,
+.sample-stack img {
+  display: block;
+  width: auto;
+  height: 42.24px;
+  max-width: none;
+}
+
+.sample-stack figure {
+  margin: 0;
+}
+
+.sample-stack figcaption {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
 .plugin {
   display: grid;
   gap: 1rem;

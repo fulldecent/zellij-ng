@@ -48,6 +48,10 @@ title: Style guide
           An atom is one piece that does not contain another control.
           <a href="https://atomicdesign.bradfrost.com/chapter-2/">Atomic Design</a> is the source of that word.
         </p>
+        <p>
+          Each sample sits on a patterned cell. The pattern uses more than one color, so the sample’s opaque fill and
+          the space around the picture stay visible.
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
@@ -55,6 +59,7 @@ title: Style guide
                 <th scope="col">Atom</th>
                 <th scope="col">What it is</th>
                 <th scope="col">Click</th>
+                <th scope="col">Example</th>
               </tr>
             </thead>
             <tbody>
@@ -65,21 +70,56 @@ title: Style guide
                   or <code>⌥N</code>
                 </td>
                 <td>Yes, when it names an action</td>
+                <td class="sample">
+                  <img
+                    src="samples/atom-key.svg"
+                    alt="Reversed key ^H on the bar fill"
+                    width="19"
+                    height="21"
+                  >
+                </td>
               </tr>
               <tr>
                 <td>Label</td>
                 <td>The words after a key, such as <code>Move</code> or <code>New Pane</code></td>
                 <td>Yes, when it belongs to a labeled button</td>
+                <td class="sample">
+                  <img src="samples/atom-label.svg" alt="Label Move on the bar fill" width="38" height="21">
+                </td>
               </tr>
               <tr>
                 <td>Pad</td>
                 <td>One space on the left or the right of a labeled button</td>
                 <td>Yes. It uses the same click as that button</td>
+                <td class="sample">
+                  <img
+                    src="samples/atom-pad.svg"
+                    alt="One pad cell, a space on the bar fill"
+                    width="10"
+                    height="21"
+                  >
+                </td>
               </tr>
               <tr>
                 <td>Prefix</td>
                 <td><code>Ctrl +</code> or <code>Alt +</code> in front of a group</td>
                 <td>No. Its last space can become the next button’s left pad</td>
+                <td class="sample">
+                  <div class="sample-stack">
+                    <img
+                      src="samples/atom-prefix-ctrl.svg"
+                      alt="Prefix Ctrl + on the bar fill"
+                      width="67"
+                      height="21"
+                    >
+                    <img
+                      src="samples/atom-prefix-alt.svg"
+                      alt="Prefix Alt + on the bar fill"
+                      width="58"
+                      height="21"
+                    >
+                  </div>
+                </td>
               </tr>
               <tr>
                 <td>Help title</td>
@@ -88,21 +128,48 @@ title: Style guide
                   <code>Searching</code>
                 </td>
                 <td>No</td>
+                <td class="sample">
+                  <img
+                    src="samples/atom-help-title.svg"
+                    alt="Help title Renaming Pane"
+                    width="125"
+                    height="21"
+                  >
+                </td>
               </tr>
               <tr>
                 <td>Mode word</td>
                 <td>The current mode, printed from the mode’s debug name</td>
                 <td>No</td>
+                <td class="sample">
+                  <img src="samples/atom-mode-word.svg" alt="Mode word NORMAL" width="58" height="21">
+                </td>
               </tr>
               <tr>
                 <td>Cut marker</td>
                 <td>A reversed key, then a space and <code>...</code>, when the row runs out of room</td>
                 <td>No</td>
+                <td class="sample">
+                  <img
+                    src="samples/atom-cut-marker.svg"
+                    alt="Cut marker, reversed key ^P then a space and ..."
+                    width="58"
+                    height="21"
+                  >
+                </td>
               </tr>
               <tr>
                 <td>Ellipsis</td>
                 <td><code>...</code> alone, when nothing else fits</td>
                 <td>No</td>
+                <td class="sample">
+                  <img
+                    src="samples/atom-ellipsis.svg"
+                    alt="Orange ellipsis on the bar fill"
+                    width="29"
+                    height="21"
+                  >
+                </td>
               </tr>
             </tbody>
           </table>
@@ -113,6 +180,125 @@ title: Style guide
       <section id="molecules">
         <h2>Molecules</h2>
         <p>A molecule is a control made of atoms.</p>
+        <p>
+          Each sample sits on a patterned cell. The pattern uses more than one color, so the sample’s opaque fill and
+          the space around the picture stay visible.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Molecule</th>
+                <th scope="col">Example</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Labeled button</td>
+                <td class="sample">
+                  <div class="sample-stack">
+                    <figure>
+                      <img
+                        src="samples/molecule-labeled-button.svg"
+                        alt="Idle labeled button, pad, reversed key ^H, label Move, and pad"
+                        width="86"
+                        height="21"
+                      >
+                      <figcaption>Idle</figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="samples/molecule-labeled-button-hover.svg"
+                        alt="Labeled button on hover, every cell reversed"
+                        width="86"
+                        height="21"
+                      >
+                      <figcaption>Hover</figcaption>
+                    </figure>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Key with no name</td>
+                <td class="sample">
+                  <img
+                    src="samples/molecule-key-only.svg"
+                    alt="Key ^H with no label, reversed while idle"
+                    width="19"
+                    height="21"
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>A run of keys</td>
+                <td class="sample">
+                  <img
+                    src="samples/molecule-key-run.svg"
+                    alt="Keys H and L, then the words Change Focus"
+                    width="154"
+                    height="21"
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Mode placard</td>
+                <td class="sample">
+                  <img
+                    src="samples/molecule-mode-placard.svg"
+                    alt="Compact bar mode placard NORMAL with a space on each side"
+                    width="77"
+                    height="21"
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Space between the tabs and the keys</td>
+                <td class="sample">
+                  <img
+                    src="samples/molecule-tab-key-gap.svg"
+                    alt="End of a tab ribbon, the gap, then the first labeled hint"
+                    width="144"
+                    height="21"
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>A row that does not fit</td>
+                <td class="sample">
+                  <div class="sample-stack">
+                    <figure>
+                      <img
+                        src="samples/molecule-row-full.svg"
+                        alt="Status bar row with full labels"
+                        width="826"
+                        height="21"
+                      >
+                      <figcaption>Full labels</figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="samples/molecule-row-cut.svg"
+                        alt="Status bar row ending in a cut marker"
+                        width="192"
+                        height="21"
+                      >
+                      <figcaption>Cut marker</figcaption>
+                    </figure>
+                    <figure>
+                      <img
+                        src="samples/molecule-row-ellipsis.svg"
+                        alt="Status bar row that keeps only the ellipsis"
+                        width="96"
+                        height="21"
+                      >
+                      <figcaption>Ellipsis</figcaption>
+                    </figure>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
         <h3>Labeled button</h3>
         <p>A labeled button is a key, a label, and one pad on each side. The four pieces share one click.</p>
