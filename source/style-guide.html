@@ -52,13 +52,16 @@ title: Style guide
           Each sample sits on a patterned cell. The pattern uses more than one color, so the sample’s opaque fill and
           the space around the picture stay visible.
         </p>
+        <p>
+          An atom sample shows that piece alone. Leading space and trailing space are not part of the atom. Click,
+          hover, and the spaces around a piece belong to the molecule that uses it.
+        </p>
         <div class="table-wrap">
           <table>
             <thead>
               <tr>
                 <th scope="col">Atom</th>
                 <th scope="col">What it is</th>
-                <th scope="col">Click</th>
                 <th scope="col">Example</th>
               </tr>
             </thead>
@@ -69,7 +72,6 @@ title: Style guide
                   The glyph for one key, such as <code>^H</code>, <code>N</code>, <code>ENTER</code>, <code>ESC</code>,
                   or <code>⌥N</code>
                 </td>
-                <td>Yes, when it names an action</td>
                 <td class="sample">
                   <img
                     src="samples/atom-key.svg"
@@ -82,15 +84,13 @@ title: Style guide
               <tr>
                 <td>Label</td>
                 <td>The words after a key, such as <code>Move</code> or <code>New Pane</code></td>
-                <td>Yes, when it belongs to a labeled button</td>
                 <td class="sample">
                   <img src="samples/atom-label.svg" alt="Label Move on the bar fill" width="38" height="21">
                 </td>
               </tr>
               <tr>
                 <td>Pad</td>
-                <td>One space on the left or the right of a labeled button</td>
-                <td>Yes. It uses the same click as that button</td>
+                <td>One space that belongs to a labeled button, on the left or on the right</td>
                 <td class="sample">
                   <img
                     src="samples/atom-pad.svg"
@@ -102,20 +102,21 @@ title: Style guide
               </tr>
               <tr>
                 <td>Prefix</td>
-                <td><code>Ctrl +</code> or <code>Alt +</code> in front of a group</td>
-                <td>No. Its last space can become the next button’s left pad</td>
+                <td>
+                  <code>Ctrl +</code> or <code>Alt +</code>. The sample has no space before or after those characters
+                </td>
                 <td class="sample">
                   <div class="sample-stack">
                     <img
                       src="samples/atom-prefix-ctrl.svg"
                       alt="Prefix Ctrl + on the bar fill"
-                      width="67"
+                      width="58"
                       height="21"
                     >
                     <img
                       src="samples/atom-prefix-alt.svg"
                       alt="Prefix Alt + on the bar fill"
-                      width="58"
+                      width="48"
                       height="21"
                     >
                   </div>
@@ -127,7 +128,6 @@ title: Style guide
                   <code>Renaming Pane</code>, <code>Renaming Tab</code>, <code>Entering Search Term</code>, or
                   <code>Searching</code>
                 </td>
-                <td>No</td>
                 <td class="sample">
                   <img
                     src="samples/atom-help-title.svg"
@@ -139,21 +139,22 @@ title: Style guide
               </tr>
               <tr>
                 <td>Mode word</td>
-                <td>The current mode, printed from the mode’s debug name</td>
-                <td>No</td>
+                <td>
+                  The current mode. The compact bar prints the debug name in uppercase. The status bar prints the same
+                  atom as a title-case heading
+                </td>
                 <td class="sample">
                   <img src="samples/atom-mode-word.svg" alt="Mode word NORMAL" width="58" height="21">
                 </td>
               </tr>
               <tr>
                 <td>Cut marker</td>
-                <td>A reversed key, then a space and <code>...</code>, when the row runs out of room</td>
-                <td>No</td>
+                <td><code>...</code> after the last key that still fits, when the row runs out of room</td>
                 <td class="sample">
                   <img
                     src="samples/atom-cut-marker.svg"
-                    alt="Cut marker, reversed key ^P then a space and ..."
-                    width="58"
+                    alt="Cut marker, three dots on the bar fill"
+                    width="29"
                     height="21"
                   >
                 </td>
@@ -161,7 +162,6 @@ title: Style guide
               <tr>
                 <td>Ellipsis</td>
                 <td><code>...</code> alone, when nothing else fits</td>
-                <td>No</td>
                 <td class="sample">
                   <img
                     src="samples/atom-ellipsis.svg"
@@ -174,12 +174,11 @@ title: Style guide
             </tbody>
           </table>
         </div>
-        <p>A space with no click is margin. It paints with the bar and it does not light up.</p>
       </section>
 
       <section id="molecules">
         <h2>Molecules</h2>
-        <p>A molecule is a control made of atoms.</p>
+        <p>A molecule is a control made of atoms. Spacing, click, and hover are specified here.</p>
         <p>
           Each sample sits on a patterned cell. The pattern uses more than one color, so the sample’s opaque fill and
           the space around the picture stay visible.
@@ -256,7 +255,7 @@ title: Style guide
                 <td class="sample">
                   <img
                     src="samples/molecule-tab-key-gap.svg"
-                    alt="End of a tab ribbon, the gap, then the first labeled hint"
+                    alt="Right edge of a tab ribbon, the gap, then the first labeled hint"
                     width="144"
                     height="21"
                   >
@@ -296,41 +295,96 @@ title: Style guide
                   </div>
                 </td>
               </tr>
+              <tr>
+                <td>Rename title that fills the row</td>
+                <td class="sample">
+                  <img
+                    src="samples/molecule-rename-title.svg"
+                    alt="Help title Renaming Pane with one leading margin and two trailing margins"
+                    width="154"
+                    height="21"
+                  >
+                </td>
+              </tr>
+              <tr>
+                <td>Rename buttons on the narrower row</td>
+                <td class="sample">
+                  <img
+                    src="samples/molecule-rename-done.svg"
+                    alt="Labeled button ESC Done with a margin space in front"
+                    width="106"
+                    height="21"
+                  >
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
 
+        <h3>Spaces</h3>
+        <p>A space is one cell. There are three kinds.</p>
+        <ul>
+          <li>A pad belongs to one labeled button. It is part of that button’s click, and it lights up on hover.</li>
+          <li>
+            The space between a key and its label belongs to that labeled button. It is part of the click, and it lights
+            up on hover.
+          </li>
+          <li>A margin space has no click. It paints with the bar, and it does not light up.</li>
+        </ul>
+        <p>These rules decide how many spaces sit between two pieces, and who owns each cell:</p>
+        <ol>
+          <li>
+            Two neighboring labeled buttons keep both pads. The right pad of the first and the left pad of the second
+            are two cells. Those two spaces do not collapse into one.
+          </li>
+          <li>
+            A prefix, a help title, or a mode word does not own a trailing space. When a labeled button follows, that
+            button’s left pad is the one space between them. The pad wins that cell: the space is clickable, and it
+            lights up with the button.
+          </li>
+          <li>
+            A key with no name has no pad. Two margin spaces follow it, including the two spaces before the next key.
+            Those margins do not light up.
+          </li>
+          <li>
+            The first labeled button on a row still has its left pad. The pad is part of the button even when it is the
+            first cell of the row.
+          </li>
+          <li>
+            A cut marker requires one margin space in front of <code>...</code>. The key before it has no pad, so that
+            space stays margin. It does not light up. The cut marker uses the ordinary bar text. The last-resort
+            ellipsis is orange.
+          </li>
+          <li>
+            When two rules ask for a space in the same cell, one cell is painted. A pad wins over margin. Two pads never
+            share a cell.
+          </li>
+        </ol>
+        <p>
+          A prefix at the start of a row has one margin space before it. That margin is not part of the prefix atom.
+          <code>Alt +</code> after a Ctrl group has one margin space before it, unless a labeled button’s pad already
+          occupies that cell.
+        </p>
+
         <h3>Labeled button</h3>
-        <p>A labeled button is a key, a label, and one pad on each side. The four pieces share one click.</p>
         <p>
-          <code>^H Move</code> is the key <code>^H</code>, a space, the label <code>Move</code>, and one space on each
-          side:
-        </p>
-        <pre><code> ^H Move </code></pre>
-        <p>The space before <code>^</code> and the space after <code>e</code> are part of the button.</p>
-        <p>
-          Idle, the key is reversed: dark text on a light fill. The label and the two pads use the bar: light text on
-          the bar fill.
+          A labeled button is a left pad, a key, the space between the key and the label, the label, and a right pad.
+          Those cells share one click.
         </p>
         <p>
-          Hover paints every cell of that click with the reversed colors. The key stays dark on light. The label and
-          both pads become dark on light with it. The words do not change.
+          The idle sample is that button. The key is reversed: dark text on a light fill. The pads, the inner space, and
+          the label use the bar: light text on the bar fill.
+        </p>
+        <p>
+          Hover paints every cell of that click with the reversed colors. The key stays dark on light. The pads, the
+          inner space, and the label become dark on light with it. The words do not change.
         </p>
         <p>A click on any of those cells runs that button’s action.</p>
-        <p>
-          The two spaces written after a label are split. The first is this button’s right pad. The second is the next
-          labeled button’s left pad. When the next control is not a labeled button, that second space stays margin.
-        </p>
-        <p>
-          <code>Ctrl +</code>, <code>Alt +</code>, and a help title end with a space. That last space is the left pad of
-          the labeled button that follows. A help title that does not fit is two spaces, and the same rule takes the
-          last of those two.
-        </p>
 
         <h3>Key with no name</h3>
         <p>
-          A key with no label is reversed while idle. Hover turns that key back to light text on the dark bar. The
-          spaces beside it are not part of the key.
+          A key with no label is reversed while idle. Hover turns that key back to light text on the dark bar. The click
+          is the glyph alone. The spaces beside it are margin.
         </p>
         <p>This is the abbreviated form, such as <code>^H</code> after the word <code>Move</code> has been dropped.</p>
 
@@ -342,11 +396,12 @@ title: Style guide
         </p>
         <p>The words after the run, such as <code>Change Focus</code>, are not a click. They do not light up.</p>
 
-        <h3>Mode placard</h3>
+        <h3>Mode placard and help title</h3>
         <p>
           The compact bar prints the mode once, on the left, in uppercase, with one space on each side:
-          <code> PANE </code>, <code> TAB </code>, <code> RESIZE </code>, <code> MOVE </code>, <code> SCROLL </code>,
-          <code> SESSION </code>, <code> TMUX </code>.
+          <code>NORMAL</code>, <code>LOCKED</code>, <code>PANE</code>, <code>TAB</code>, <code>RESIZE</code>,
+          <code>MOVE</code>, <code>SCROLL</code>, <code>SESSION</code>, <code>TMUX</code>. Those two spaces belong to
+          the placard.
         </p>
         <p>
           <code>SCROLL</code> is the debug name of scroll. <code>SESSION</code> is the debug name of session. The right
@@ -355,15 +410,24 @@ title: Style guide
         <p>
           The status bar prints a title-case heading in front of its keys: <code>Pane</code>, <code>Tab</code>,
           <code>Resize</code>, <code>Move</code>, <code>Search</code> for scroll, <code>Session</code>,
-          <code>Tmux</code>.
+          <code>Tmux</code>. That heading is the mode word.
         </p>
         <p>
           Normal is <code>text_unselected.emphasis_2</code>. Locked is <code>text_unselected.emphasis_3</code>. Every
           other mode is <code>text_unselected.emphasis_0</code>. The word is bold. When the bar is dimmed, the word uses
           the ordinary text color and italic.
         </p>
+        <p>
+          In normal mode, the mode word, the status-bar heading, and a help title are not a click. In any other mode,
+          including lock, a click on that word or title returns the session to normal mode. The spaces that belong to
+          the placard share that click. A help title uses the same rule.
+        </p>
 
         <h3>Space between the tabs and the keys</h3>
+        <p>
+          The leftmost glyph in that sample is the right-hand closer of the last tab ribbon. It is part of the tab, not
+          a key and not a pad. After that closer, the compact bar leaves a gap, then the first hint.
+        </p>
         <p>
           On the compact bar, a labeled hint already contains its left pad, so one more space separates it from the
           tabs. A key-only hint has no pad, so two spaces separate it from the tabs. In both cases the glyph has two
@@ -378,19 +442,34 @@ title: Style guide
           <li>Every button uses its short label.</li>
           <li>Labels drop from the right. A dropped button leaves its key.</li>
           <li>
-            Keys drop from the right. The last key that still shows is a cut marker: the key, reversed, with no click,
-            then a space and <code>...</code>.
+            Keys drop from the right. The last key that still shows stays reversed and loses its click. One margin space
+            follows that key. Then the cut marker <code>...</code>.
           </li>
           <li>An orange <code>...</code> with no click.</li>
         </ol>
-        <p>Complete keys in front of a cut marker keep their clicks. The cut marker does not.</p>
+        <p>Complete keys in front of a cut marker keep their clicks. The leftover key and the cut marker do not.</p>
         <p>
           When a help title fills the wider budget and the buttons disappear, the narrower row is kept. Rename at 17
-          columns is that case. The title is 16 columns:
+          columns is that case. The painted row is 16 columns: one margin, the 13-column title, and two trailing
+          margins:
         </p>
-        <pre><code> Renaming Pane  </code></pre>
-        <p>The buttons come back from the 15-column row:</p>
-        <pre><code>  ESC Done  </code></pre>
+        <p>
+          <img
+            src="samples/molecule-rename-title.svg"
+            alt="Help title Renaming Pane with one leading margin and two trailing margins"
+            width="154"
+            height="21"
+          >
+        </p>
+        <p>The buttons come back from the 15-column row. One margin space sits in front of the labeled button:</p>
+        <p>
+          <img
+            src="samples/molecule-rename-done.svg"
+            alt="Labeled button ESC Done with a margin space in front"
+            width="106"
+            height="21"
+          >
+        </p>
       </section>
 
       <section id="colors">
@@ -430,9 +509,14 @@ title: Style guide
                 <td>255</td>
               </tr>
               <tr>
-                <td><code>Alt +</code>, a help title, a mode heading, and <code>...</code></td>
+                <td><code>Alt +</code>, a help title, a mode heading, and the last-resort ellipsis</td>
                 <td><code>text_unselected.emphasis_0</code></td>
                 <td>166</td>
+              </tr>
+              <tr>
+                <td>Cut marker</td>
+                <td>ordinary bar text, <code>ribbon_unselected.background</code> on the bar</td>
+                <td>245 on 16</td>
               </tr>
               <tr>
                 <td>Key-only hover</td>
@@ -487,7 +571,7 @@ title: Style guide
           <code>⌥</code> stands for Alt.
         </p>
         <p>The compact mode word is the mode’s debug name in uppercase.</p>
-        <p>Help titles and the status-bar mode heading use title case. They are not buttons.</p>
+        <p>Help titles and the status-bar mode heading use title case.</p>
         <p>Prose, headings, and commit messages use a capital only at the start of a sentence and for a proper noun.</p>
       </section>
 
