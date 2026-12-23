@@ -153,7 +153,7 @@ title: Style guide
                 <td class="sample">
                   <img
                     src="samples/atom-cut-marker.svg"
-                    alt="Cut marker, three orange dots"
+                    alt="Cut marker, three dots on the bar fill"
                     width="29"
                     height="21"
                   >
@@ -300,7 +300,7 @@ title: Style guide
                 <td class="sample">
                   <img
                     src="samples/molecule-rename-title.svg"
-                    alt="Help title Renaming Pane with a margin space on each side"
+                    alt="Help title Renaming Pane with one leading margin and two trailing margins"
                     width="154"
                     height="21"
                   >
@@ -343,8 +343,8 @@ title: Style guide
             lights up with the button.
           </li>
           <li>
-            A key with no name has no pad. One margin space separates it from the next piece. That margin does not light
-            up.
+            A key with no name has no pad. Two margin spaces follow it, including the two spaces before the next key.
+            Those margins do not light up.
           </li>
           <li>
             The first labeled button on a row still has its left pad. The pad is part of the button even when it is the
@@ -352,7 +352,8 @@ title: Style guide
           </li>
           <li>
             A cut marker requires one margin space in front of <code>...</code>. The key before it has no pad, so that
-            space stays margin. It does not light up.
+            space stays margin. It does not light up. The cut marker uses the ordinary bar text. The last-resort
+            ellipsis is orange.
           </li>
           <li>
             When two rules ask for a space in the same cell, one cell is painted. A pad wins over margin. Two pads never
@@ -449,12 +450,13 @@ title: Style guide
         <p>Complete keys in front of a cut marker keep their clicks. The leftover key and the cut marker do not.</p>
         <p>
           When a help title fills the wider budget and the buttons disappear, the narrower row is kept. Rename at 17
-          columns is that case. The title is 16 columns, with one margin space on each side:
+          columns is that case. The painted row is 16 columns: one margin, the 13-column title, and two trailing
+          margins:
         </p>
         <p>
           <img
             src="samples/molecule-rename-title.svg"
-            alt="Help title Renaming Pane with a margin space on each side"
+            alt="Help title Renaming Pane with one leading margin and two trailing margins"
             width="154"
             height="21"
           >
