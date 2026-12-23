@@ -2,12 +2,12 @@
 
 [![Lint](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/lint.yml) [![Build, test, deploy](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml/badge.svg)](https://github.com/fulldecent/zellij-ng/actions/workflows/build-test-deploy.yml)
 
-A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one. Most replace a stock Zellij plugin. Update check is a window for installed plugin versions. The site also publishes the style guide those plugins follow.
+A catalog of the published Zellij plugins in this series, with a screenshot, a short introduction, and the public repository for each one. Most replace a stock Zellij plugin. Those entries also show the stock plugin in the same scenario, at the same width and height. Update check is a window for installed plugin versions. The site also publishes the style guide those plugins follow.
 
 The site offers:
 
 * A version table of our latest release and the Zellij plugin we started from
-* Screenshots of the published bars and windows
+* Screenshots of the published bars and windows, with the stock plugin and the replacement one after the other
 * Links to each public repository
 * The style guide for buttons, ribbons, colors, capital letters, and popup titles
 
@@ -21,7 +21,7 @@ The site is published at <https://fulldecent.github.io/zellij-ng/>. Open it and 
 
 Read the version table first. Our release is the latest GitHub release of that plugin. The upstream version is the Zellij tag of the stock plugin named in that repository. When Zellij ships a newer release than that upstream version, compare the stock plugin and collect the features we still want.
 
-Then open a plugin section, look at the screenshot, and follow the repository link for install instructions. The style guide is linked from the home page.
+Then open a plugin section, look at the screenshot, and follow the repository link for install instructions. A replacement shows the stock plugin first, then the replacement, at the same width and height. The style guide is linked from the home page.
 
 ## Development
 
@@ -102,7 +102,7 @@ Prettier's cache lives in `cache/` and is written only by `--write`. A lint-only
 
 A push to the default branch publishes the site. The deploy job in [build-test-deploy.yml](.github/workflows/build-test-deploy.yml) uploads the `build/` artifact to GitHub Pages.
 
-When a plugin publishes a new release, or when Zellij publishes a new release, update the version table and the screenshot for that plugin.
+When a plugin publishes a new release, or when Zellij publishes a new release, update the version table and the screenshot for that plugin. When the stock plugin changes, update that stock screenshot too, at the same width and height as the replacement.
 
 ### Maintenance
 
@@ -127,13 +127,13 @@ The project administrator completes these maintenance tasks each month. If they 
    rv run bundle install
    ```
 
-1. Compare each plugin release and each upstream Zellij plugin version with the table on the site. Update the table, the introduction, and the screenshot when they drift.
+1. Compare each plugin release and each upstream Zellij plugin version with the table on the site. Update the table, the introduction, the screenshot, and the stock screenshot when they drift.
 
 ## Project scope
 
 We keep a public catalog of the Zellij plugins we have published, so a visitor can see each plugin and so we can see when upstream Zellij has moved. The site also publishes the style guide those plugins share.
 
-This site lists published plugins only. Each entry has a screenshot, a short introduction, a public repository URL, our latest release, and the Zellij version of the stock plugin we started from. A plugin with no stock source records none in those two columns.
+This site lists published plugins only. Each entry has a screenshot, a short introduction, a public repository URL, our latest release, and the Zellij version of the stock plugin we started from. A plugin with no stock source records none in those two columns. A plugin that replaces a stock plugin also shows that stock plugin in the same scenario, at the same width and height.
 
 A plugin that is not published stays off this site. Install steps stay in each plugin repository. The style guide is a page on this site. It is not a plugin entry.
 
