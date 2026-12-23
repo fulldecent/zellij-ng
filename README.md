@@ -68,7 +68,7 @@ yarn dev
 
 Open <http://127.0.0.1:4000>. The console prints the address when the port differs.
 
-Editors change HTML under [source/](source/). The home page is [source/index.html](source/index.html). The style guide is [source/style-guide.html](source/style-guide.html). Screenshots live in [source/screenshots/](source/screenshots/).
+Editors change HTML under [source/](source/). The home page is [source/index.html](source/index.html). The style guide is [source/style-guide.html](source/style-guide.html). Screenshots live in [source/screenshots/](source/screenshots/). Style guide samples live in [source/samples/](source/samples/).
 
 Open this folder in VS Code, allow "Reopen in Container", and install the recommended extensions. That installs formatting and linting for this repository.
 
